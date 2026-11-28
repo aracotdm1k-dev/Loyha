@@ -180,10 +180,7 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
     {
       label: "Elektron jurnal",
       value: data.journal ? data.journal + " yozuv" : "—",
-      note:
-        data.attendance !== null
-          ? "bugun davomat " + data.attendance + "%"
-          : "bugun hali belgilanmagan",
+      note: data.attendance !== null ? "bugun " + data.attendance + "%" : "bugun belgilanmagan",
       tone:
         data.attendance !== null && data.attendance < 80
           ? " is-danger"
@@ -194,7 +191,7 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
     {
       label: "Test natijalari",
       value: data.avg !== null ? data.avg + "%" : "—",
-      note: data.tests + " test · " + data.questions + " savol · " + data.attempts + " urinish",
+      note: data.tests + " test · " + data.attempts + " urinish",
       tone: data.avg !== null && data.avg < 60 ? " is-danger" : data.avg !== null ? " is-ok" : "",
     },
     {
@@ -206,19 +203,19 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
     {
       label: "Muddati o'tgan",
       value: data.overdue + " ta",
-      note: data.overdue ? "qaytarishni eslatish kerak" : "kechikish yo'q",
+      note: data.overdue ? "eslatish kerak" : "kechikish yo'q",
       tone: data.overdue ? " is-danger" : " is-ok",
     },
     {
       label: "O'qituvchilar",
       value: data.teachers + " ta",
-      note: data.classes + " sinf · " + data.rooms + " xona · " + data.subjects + " fan",
+      note: data.classes + " sinf · " + data.subjects + " fan",
       tone: "",
     },
     {
       label: "Navigatsiya",
       value: data.navPoints + " nuqta",
-      note: data.navLinks + " bog'lanish · eng qisqa yo'l",
+      note: data.navLinks + " bog'lanish",
       tone: "",
     },
   ];
@@ -430,7 +427,12 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
         {stats.map((s) => (
           <div className={"stat" + s.tone} key={s.label}>
             <span className="stat-value">{s.value}</span>
-            <span className="stat-label">{s.note ? `${s.label} · ${s.note}` : s.label}</span>
+            <span
+              className="stat-label"
+              title={s.note ? `${s.label} · ${s.note}` : s.label}
+            >
+              {s.note ? `${s.label} · ${s.note}` : s.label}
+            </span>
           </div>
         ))}
       </div>
