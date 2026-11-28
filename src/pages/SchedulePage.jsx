@@ -193,15 +193,12 @@ export default function SchedulePage({ onGo, isTeacher = false, profile = null }
     <>
       <div className="pane-head">
         <h2>{isTeacher ? "Dars jadvali boshqaruvi" : "Dars jadvali"}</h2>
-        <p>
-          {isTeacher
-            ? "Sinfni tanlang yoki jadvalni avtomatik tuzing: o'qituvchi, xona va sinf bandligi tekshiriladi."
-            : "Sizning sinfingizning haftalik dars jadvali — " +
-              shownDays.length +
-              " kun, kuniga " +
-              HOURS +
-              " soat."}
-        </p>
+        {isTeacher && (
+          <p>
+            Sinfni tanlang yoki jadvalni avtomatik tuzing: o'qituvchi, xona va sinf bandligi
+            tekshiriladi.
+          </p>
+        )}
       </div>
 
       <div className={"schedule-split" + (isTeacher ? " has-side" : "")}>

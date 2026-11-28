@@ -173,7 +173,7 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
       note: data.lessons
         ? data.conflicts
           ? data.conflicts + " konflikt bor"
-          : "konfliktsiz · tayyor"
+          : ""
         : "hali tuzilmagan",
       tone: data.lessons ? (data.conflicts ? " is-danger" : " is-ok") : "",
     },
@@ -230,7 +230,7 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
       title: "Dars jadvali",
       text: "Haftalik jadvalni avtomatik tuzadi va o'qituvchi, xona, sinf konfliktlarini tekshiradi.",
       status: data.lessons
-        ? data.lessons + " dars · " + (data.conflicts ? data.conflicts + " konflikt" : "konfliktsiz")
+        ? data.lessons + " dars" + (data.conflicts ? " · " + data.conflicts + " konflikt" : "")
         : "Hali tuzilmagan — boshlash uchun bosing",
       danger: Boolean(data.lessons && data.conflicts),
     },
@@ -430,9 +430,7 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
         {stats.map((s) => (
           <div className={"stat" + s.tone} key={s.label}>
             <span className="stat-value">{s.value}</span>
-            <span className="stat-label">
-              {s.label} · {s.note}
-            </span>
+            <span className="stat-label">{s.note ? `${s.label} · ${s.note}` : s.label}</span>
           </div>
         ))}
       </div>

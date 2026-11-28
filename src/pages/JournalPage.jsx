@@ -417,8 +417,10 @@ export default function JournalPage() {
                   <th>Sana</th>
                   <th>Sinf</th>
                   <th>Dars</th>
-                  <th>Davomat</th>
-                  <th>O'rtacha</th>
+                  <th title="Kelganlar / jami o'quvchilar">Davomat</th>
+                  <th title="Shu darsda qo'yilgan baholarning o'rtachasi (2–5)">
+                    O'rtacha baho
+                  </th>
                   <th>Uy vazifasi</th>
                   <th />
                 </tr>
@@ -428,6 +430,7 @@ export default function JournalPage() {
                   const vals = Object.values(e.marks || {});
                   const came = vals.filter((m) => m.attendance !== "absent").length;
                   const gs = vals.map((m) => Number(m.grade)).filter((n) => n >= 2);
+                  const attPct = vals.length ? Math.round((came / vals.length) * 100) : null;
                   return (
                     <tr key={e.id}>
                       <td>{fmtDate(e.date)}</td>
@@ -435,17 +438,29 @@ export default function JournalPage() {
                       <td>
                         {subjectById.get(e.subjectId)?.name || "?"} · {e.hour + 1}-soat
                       </td>
-                      <td>
-                        {came}/{vals.length}
+                      <td className="num">
+                        {attPct === null ? (
+                          <span className="hint">—</span>
+                        ) : (
+                          <span className={"att-pill" + (attPct < 80 ? " is-bad" : "")}>
+                            {came}/{vals.length} · {attPct}%
+                          </span>
+                        )}
                       </td>
-                      <td>
+                      <td className="num">
                         <b>
                           {gs.length
                             ? (gs.reduce((s, n) => s + n, 0) / gs.length).toFixed(1)
                             : "—"}
                         </b>
                       </td>
-                      <td className="journal-hw">{e.homework || "—"}</td>
+                      <td className="journal-hw">
+                        {e.homework ? (
+                          <span title={e.homework}>{e.homework}</span>
+                        ) : (
+                          <span className="hint">Berilmagan</span>
+                        )}
+                      </td>
                       <td>
                         <button
                           className="btn btn-sm no-print"
