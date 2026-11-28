@@ -643,4 +643,3 @@ export function defaultDB() {
     nav: { nodes: navNodes, edges: navEdges },
   };
 }
-          
