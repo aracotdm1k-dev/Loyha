@@ -255,6 +255,8 @@ code{
 .mc-status b{color:var(--green);font-size:13px;line-height:1}
 .mc-status.is-danger{color:var(--red)}
 .mc-status.is-danger b{color:var(--red)}
+.mc-arrow{display:flex;justify-content:flex-end;margin-top:12px}
+.mc-arrow b{color:var(--green);font-size:13px;line-height:1}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:12px}
 .step{
@@ -505,14 +507,36 @@ select:focus,input:focus,textarea:focus{
   font-size:10px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;
   color:var(--red);background:var(--red-soft);padding:2px 7px;border-radius:999px;margin-left:6px;
 }
+.bar-label{display:flex;align-items:center;gap:6px;min-width:0}
+.bar-label>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-label .weak-tag{margin-left:0;flex:none}
+
+/* Natijalar: jamlanma ko'rsatkichlar va tavsiya bloki */
+.result-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:4px 0 2px}
+.result-stat{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--panel-soft)}
+.result-stat span{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)
+}
+.result-stat b{
+  display:block;margin-top:3px;font-size:26px;line-height:1.1;font-weight:750;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)
+}
+.result-stat b.is-bad{color:var(--red)}
+.result-stat b.is-ok{color:var(--green-ink)}
+.advice{
+  margin-top:14px;padding:11px 14px;border-radius:12px;font-size:12.5px;
+  color:var(--ink-soft);background:#f2f5f1;border:1px solid var(--line)
+}
+.advice.is-warn{background:var(--red-soft);border-color:transparent;color:#8d3126}
 
 .attempt-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
 .attempt-table th{
   text-align:left;font-size:10.5px;font-weight:750;text-transform:uppercase;
-  letter-spacing:.07em;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);
+  letter-spacing:.07em;color:var(--muted);padding:12px 12px;border-bottom:2px solid var(--line);
 }
-.attempt-table td{padding:10px;border-bottom:1px solid #f1f4ef}
-.attempt-table tbody tr:hover td{background:#fbfcfa}
+.attempt-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.attempt-table tbody tr:hover td{background:var(--panel-soft)}
 .attempt-table tr:last-child td{border-bottom:0}
 
 /* ---------- xarita ---------- */
@@ -609,13 +633,19 @@ select:focus,input:focus,textarea:focus{
 .today-chip{
   display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
   padding:7px 11px;border-radius:11px;background:#fff;border:1px solid var(--line);
-  box-shadow:var(--shadow-sm);color:var(--ink-soft)
+  box-shadow:var(--shadow-sm);color:var(--ink-soft);
+  font-variant-numeric:tabular-nums
 }
 .today-chip i{
+  display:inline-grid;place-items:center;flex:0 0 auto;
+  min-width:20px;height:20px;padding:0 4px;line-height:1;
   font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);
-  background:#eef2ed;border-radius:6px;padding:1px 5px
+  background:#eef2ed;border-radius:6px;font-variant-numeric:tabular-nums
 }
-.today-chip em{font-style:normal;font-size:11px;color:var(--muted);font-weight:500}
+.today-chip em{
+  font-style:normal;font-size:11px;color:var(--muted);font-weight:500;
+  font-variant-numeric:tabular-nums
+}
 .today-chip.is-live{background:var(--green);border-color:var(--green);color:#fff}
 .today-chip.is-live i{background:rgba(255,255,255,.2);color:#fff}
 .today-chip.is-live em{color:rgba(255,255,255,.8)}
@@ -644,22 +674,43 @@ select:focus,input:focus,textarea:focus{
 
 /* ---------- jadval katagidagi xona havolasi ---------- */
 .cell-room-btn{
-  background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;
-  text-align:left;text-decoration:underline;text-decoration-color:rgba(16,32,26,.2);
-  text-underline-offset:2px;width:100%;border-radius:4px
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  align-self:flex-start;margin-top:3px;
+  font:inherit;font-size:12px;font-weight:650;line-height:1;
+  color:#2f3a35;cursor:pointer;text-align:center;
+  background:#fff;border:2px solid #ddd0b9;
+  padding:7px 14px;border-radius:12px;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(52,66,58,.09);
+  transition:all .18s ease;
 }
-.cell-room-btn:hover{color:var(--green-ink);text-decoration-color:currentColor}
+.cell-room-btn:hover{
+  background:#fdf9f2;border-color:#c9b696;color:var(--green-ink);
+  box-shadow:0 5px 12px -4px rgba(47,143,105,.30);transform:translateY(-1px);
+}
 .cell-room-btn:focus-visible{outline:none;box-shadow:var(--focus)}
+
+/* Oddiy xona yorlig'i (o'qituvchi profilidagi jadval) — bir xil karta ko'rinishi */
+.cell-room:not(.cell-room-btn){
+  display:inline-flex;align-items:center;justify-content:center;
+  align-self:flex-start;margin-top:3px;
+  font-size:11.5px;font-weight:600;line-height:1;color:#4a564f;
+  background:#fff;border:2px solid #e3d9c7;
+  padding:6px 12px;border-radius:11px;
+  box-shadow:0 1px 4px rgba(52,66,58,.07);
+  white-space:nowrap;
+}
 
 /* ---------- baho ---------- */
 .grade{
-  display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
-  padding:0 7px;border-radius:7px;font-weight:700;font-size:12.5px
+  display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;
+  padding:0 8px;border-radius:10px;font-weight:750;font-size:14px;
+  border:1px solid transparent
 }
-.grade-5{background:var(--green-soft);color:var(--green-ink)}
-.grade-4{background:#e8f0fa;color:var(--blue)}
-.grade-3{background:var(--gold-soft);color:var(--gold)}
-.grade-2{background:var(--red-soft);color:var(--red)}
+.grade-5{background:var(--green-soft);color:var(--green-ink);border-color:#c4e6d5}
+.grade-4{background:#e8f0fa;color:var(--blue);border-color:#c8daf0}
+.grade-3{background:var(--gold-soft);color:var(--gold);border-color:#ecd9a8}
+.grade-2{background:var(--red-soft);color:var(--red);border-color:#f3cfc9}
 
 /* ---------- savollarni boshqarish ---------- */
 .q-manage{margin:16px 0 0;display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto}
@@ -720,7 +771,12 @@ select:focus,input:focus,textarea:focus{
   .cell{padding:4px 5px !important;min-height:0 !important}
   .cell-subject{font-size:10px}
   .cell-teacher{font-size:9px}
-  .cell-room{font-size:8.5px}
+  .cell-room,
+  .cell-room-btn{
+    border:0 !important;padding:0 !important;margin:0 !important;
+    background:transparent !important;box-shadow:none !important;
+    border-radius:0 !important;font-size:8.5px !important;color:#6d7a73 !important;
+  }
   .attempt-table{font-size:11px}
   a{text-decoration:none;color:inherit}
 }
@@ -802,6 +858,11 @@ select:focus,input:focus,textarea:focus{
 }
 .grades-head h3{font-size:16px}
 .grades-head .hint{margin-top:3px}
+.grades-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grades-head .journal-summary{gap:0;text-align:left}
+.grades-head .journal-summary span{padding:0 14px;border-left:1px solid var(--line)}
+.grades-head .journal-summary span:first-child{padding-left:0;border-left:0}
+.grades-head .journal-summary span:last-child{padding-right:0}
 
 .grade-day{margin-top:14px}
 .date-label{
@@ -829,26 +890,31 @@ select:focus,input:focus,textarea:focus{
 .grade-card.is-3{background:linear-gradient(140deg,#eda23c,#c47c1c)}
 .grade-card.is-2{background:linear-gradient(140deg,#d95a4f,#a8312a)}
 
-.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}
 .podium-card{
-  position:relative;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
-  background:var(--panel-soft);display:flex;flex-direction:column;gap:2px
+  position:relative;padding:16px 18px;border-radius:16px;border:2px solid var(--line);
+  background:#fff;display:flex;flex-direction:column;gap:4px;
+  box-shadow:var(--shadow-sm);transition:transform .15s,box-shadow .15s,border-color .15s
 }
+.podium-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .podium-card .place{
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)
+  font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)
 }
-.podium-card b{font-size:14px}
-.podium-card em{font-style:normal;font-size:12px;color:var(--muted)}
-.podium-card.place-1{background:linear-gradient(140deg,#fbf3dd,#fff);border-color:#ecd9a8}
+.podium-card b{font-size:15px;letter-spacing:-.01em}
+.podium-card em{font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.5}
+.podium-card.place-1{background:linear-gradient(160deg,#fffcf2,#fbf3dd);border-color:#ecd9a8;box-shadow:0 4px 12px -6px rgba(169,123,18,.18)}
 .podium-card.place-1 .place{color:var(--gold)}
-.podium-card.place-2{background:#f7f9f6}
-.podium-card.place-3{background:#fbf7f2}
+.podium-card.place-2{background:linear-gradient(160deg,#fcfcfc,#f4f6f4);border-color:#d8e0da}
+.podium-card.place-2 .place{color:#7a8b80}
+.podium-card.place-3{background:linear-gradient(160deg,#fffcfa,#faf5f0);border-color:#e4d6c8}
+.podium-card.place-3 .place{color:#9c7c5c}
 
 .rank{
-  display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
-  border-radius:8px;background:#eef2ed;font-size:12px;font-weight:700;color:var(--ink-soft)
+  display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;
+  border-radius:10px;background:#eef2ed;font-size:13px;font-weight:750;color:var(--ink-soft);
+  border:1px solid var(--line)
 }
-.rank-top{background:var(--gold-soft);color:var(--gold)}
+.rank-top{background:var(--gold-soft);color:var(--gold);border-color:#ecd9a8;box-shadow:0 2px 6px -3px rgba(169,123,18,.25)}
 .me-tag{
   margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
   color:var(--green-ink);background:var(--green-soft);padding:2px 6px;border-radius:999px;

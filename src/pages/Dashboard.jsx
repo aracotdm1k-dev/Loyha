@@ -166,21 +166,48 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
     };
   }, [db]);
 
+  /* Hero ko'rsatkichlari: o'quvchi o'z sinfi bo'yicha, o'qituvchi butun maktab bo'yicha */
+  const facts = useMemo(() => {
+    const classId = profile?.classId;
+    if (isTeacher || !classId) {
+      return [
+        { value: data.classes, label: "sinf" },
+        { value: data.teachers, label: "o'qituvchi" },
+        { value: data.rooms, label: "xona" },
+        { value: data.subjects, label: "fan" },
+      ];
+    }
+
+    /* Sinfning o'z ko'rsatkichlari: o'quvchilar, baholar, davomat va haftalik darslar.
+       Bu qiymatlar har bir sinf uchun har xil bo'ladi. */
+    const students = (db.school.students || []).filter((s) => s.classId === classId).length;
+    const lessons = db.school.schedule.filter((x) => x.classId === classId);
+    const marks = (db.journal || [])
+      .filter((e) => e.classId === classId)
+      .flatMap((e) => Object.values(e.marks || {}));
+    const grades = marks.map((m) => Number(m.grade)).filter((g) => g >= 2 && g <= 5);
+    const avg = grades.length ? grades.reduce((a, b) => a + b, 0) / grades.length : null;
+    const came = marks.filter((m) => m.attendance !== "absent").length;
+    const attendance = marks.length ? Math.round((came / marks.length) * 100) : null;
+
+    return [
+      { value: students, label: "o'quvchi" },
+      { value: avg !== null ? avg.toFixed(1).replace(".", ",") : "—", label: "o'rtacha baho" },
+      { value: attendance !== null ? attendance + "%" : "—", label: "davomat" },
+      { value: lessons.length || "—", label: "haftalik dars" },
+    ];
+  }, [data, db.school, db.journal, isTeacher, profile?.classId]);
+
   const stats = [
     {
       label: "Dars jadvali",
-      value: data.lessons ? data.lessons + " dars" : "—",
-      note: data.lessons
-        ? data.conflicts
-          ? data.conflicts + " konflikt bor"
-          : ""
-        : "hali tuzilmagan",
+      value: data.lessons ? data.lessons + " ta dars" : "—",
       tone: data.lessons ? (data.conflicts ? " is-danger" : " is-ok") : "",
     },
     {
       label: "Elektron jurnal",
       value: data.journal ? data.journal + " yozuv" : "—",
-      note: data.attendance !== null ? "bugun " + data.attendance + "%" : "bugun belgilanmagan",
+      teacherOnly: true,
       tone:
         data.attendance !== null && data.attendance < 80
           ? " is-danger"
@@ -191,31 +218,23 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
     {
       label: "Test natijalari",
       value: data.avg !== null ? data.avg + "%" : "—",
-      note: data.tests + " test · " + data.attempts + " urinish",
+      studentsOnly: true,
       tone: data.avg !== null && data.avg < 60 ? " is-danger" : data.avg !== null ? " is-ok" : "",
     },
     {
       label: "Kutubxona",
-      value: data.books + " nom",
-      note: data.copies + " nusxa · " + data.loaned + " berilgan",
+      value: data.books + " kitob",
       tone: "",
     },
     {
       label: "Muddati o'tgan",
       value: data.overdue + " ta",
-      note: data.overdue ? "eslatish kerak" : "kechikish yo'q",
+      teacherOnly: true,
       tone: data.overdue ? " is-danger" : " is-ok",
     },
     {
-      label: "O'qituvchilar",
-      value: data.teachers + " ta",
-      note: data.classes + " sinf · " + data.subjects + " fan",
-      tone: "",
-    },
-    {
       label: "Navigatsiya",
-      value: data.navPoints + " nuqta",
-      note: data.navLinks + " bog'lanish",
+      value: data.navPoints + " ta joy",
       tone: "",
     },
   ];
@@ -226,60 +245,37 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
       icon: "📅",
       title: "Dars jadvali",
       text: "Haftalik jadvalni avtomatik tuzadi va o'qituvchi, xona, sinf konfliktlarini tekshiradi.",
-      status: data.lessons
-        ? data.lessons + " dars" + (data.conflicts ? " · " + data.conflicts + " konflikt" : "")
-        : "Hali tuzilmagan — boshlash uchun bosing",
-      danger: Boolean(data.lessons && data.conflicts),
     },
     {
       tab: "journal",
       icon: "🗒",
       title: "Elektron jurnal",
       text: "Davomat, baholar va uy vazifasi — dars bo'yicha belgilanadi, statistika avtomatik chiqadi.",
-      status:
-        data.journal +
-        " yozuv · " +
-        (data.attendance !== null ? "bugun " + data.attendance + "%" : "bugun bo'sh"),
-      danger: false,
     },
     {
       tab: "grades",
       icon: "🏅",
       title: "Baholar va reyting",
       text: "Haftalik baholar eMaktab uslubidagi kartalarda va sinf reytingi — eng yaxshi o'quvchilar bilan.",
-      status: data.journal
-        ? data.journal + " jurnal yozuvi · 1 haftalik reyting"
-        : "Jurnal to'lgach avtomatik hisoblanadi",
-      danger: false,
     },
     {
       tab: "tests",
       icon: "📝",
       title: "TestLab",
       text: "Test yechish, avtomatik baholash va mavzular bo'yicha zaif joylarni aniqlash.",
-      status: data.tests + " test · " + data.questions + " savol · 5 daqiqalik taymer",
-      danger: false,
+      studentsOnly: true,
     },
     {
       tab: "nav",
       icon: "🧭",
       title: "Navigatsiya",
       text: "Maktab rejasida ikki nuqta orasidagi eng qisqa yo'lni Dijkstra bilan topadi.",
-      status: data.navPoints + " nuqta · " + data.navLinks + " bog'lanish",
-      danger: false,
     },
     {
       tab: "library",
       icon: "📚",
       title: "Kutubxona",
       text: "Kitob berish, qaytarish va muddatni kuzatish — kechikkanlar qizil rangda.",
-      status:
-        data.books +
-        " nom · " +
-        data.loaned +
-        " berilgan" +
-        (data.overdue ? " · " + data.overdue + " kechikkan" : ""),
-      danger: Boolean(data.overdue),
     },
   ];
 
@@ -288,18 +284,33 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
   return (
     <>
       <div className="pane-head">
-        <h2>Umumiy holat</h2>
-        <p>Oltita modul bitta platformada. Ma'lumot brauzerda saqlanadi — internet shart emas.</p>
+        <h2>{isTeacher ? "Umumiy holat" : (profile?.className || "Sinfingiz") + " holati"}</h2>
+        <p>
+          {isTeacher
+            ? "Oltita modul bitta platformada. Ma'lumot brauzerda saqlanadi — internet shart emas."
+            : (profile?.className || "Sinfingiz") +
+              " bo'yicha o'quvchilar, baholar, davomat va haftalik darslar. Ma'lumot brauzerda saqlanadi."}
+        </p>
       </div>
 
       <section className="hero">
         <div className="hero-copy">
-          <span className="hero-badge">● Oflayn · internet shart emas</span>
-          <h2>Maktab hayotini bitta oynada boshqaring</h2>
+          <span className="hero-badge">
+            {isTeacher
+              ? "● Oflayn · internet shart emas"
+              : "🎒 " + (profile?.className || "O'quvchi") + " · oflayn"}
+          </span>
+          <h2>
+            {isTeacher
+              ? "Maktab hayotini bitta oynada boshqaring"
+              : (profile?.className || "Sinfingiz") + " hayoti bitta oynada"}
+          </h2>
           <p>
-            Dars jadvali, elektron jurnal, baholar va reyting, testlar, ichki navigatsiya va
-            kutubxona — bitta ilovada. Har bir modul mustaqil ishlaydi, ma'lumot esa shu
-            brauzerda saqlanadi.
+            {isTeacher
+              ? "Dars jadvali, elektron jurnal, baholar va reyting, ichki navigatsiya va kutubxona — bitta ilovada. Har bir modul mustaqil ishlaydi, ma'lumot esa shu brauzerda saqlanadi."
+              : "Dars jadvali, baholar, testlar, kutubxona va navigatsiya — hammasi " +
+                (profile?.className || "sinfingiz") +
+                " uchun bir joyda. Ma'lumot shu brauzerda saqlanadi."}
           </p>
           <div className="hero-actions">
             <button
@@ -318,22 +329,12 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
         </div>
 
         <div className="hero-facts">
-          <div className="fact">
-            <b>{data.classes}</b>
-            <span>sinf</span>
-          </div>
-          <div className="fact">
-            <b>{data.teachers}</b>
-            <span>o'qituvchi</span>
-          </div>
-          <div className="fact">
-            <b>{data.rooms}</b>
-            <span>xona</span>
-          </div>
-          <div className="fact">
-            <b>{data.subjects}</b>
-            <span>fan</span>
-          </div>
+          {facts.map((f) => (
+            <div className="fact" key={f.label}>
+              <b>{f.value}</b>
+              <span>{f.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -424,17 +425,14 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
       </section>
 
       <div className="stat-grid">
-        {stats.map((s) => (
-          <div className={"stat" + s.tone} key={s.label}>
-            <span className="stat-value">{s.value}</span>
-            <span
-              className="stat-label"
-              title={s.note ? `${s.label} · ${s.note}` : s.label}
-            >
-              {s.note ? `${s.label} · ${s.note}` : s.label}
-            </span>
-          </div>
-        ))}
+        {stats
+          .filter((s) => (isTeacher ? !s.studentsOnly : !s.teacherOnly))
+          .map((s) => (
+            <div className={"stat" + s.tone} key={s.label}>
+              <span className="stat-value">{s.value}</span>
+              <span className="stat-label">{s.label}</span>
+            </div>
+          ))}
       </div>
 
       <h3 className="section-title">Modullar</h3>
@@ -446,8 +444,7 @@ export default function Dashboard({ onGo, isTeacher = false, profile = null }) {
             <span className="mc-icon">{m.icon}</span>
             <h4>{m.title}</h4>
             <p>{m.text}</p>
-            <span className={"mc-status" + (m.danger ? " is-danger" : "")}>
-              {m.status}
+            <span className="mc-arrow">
               <b>→</b>
             </span>
           </button>

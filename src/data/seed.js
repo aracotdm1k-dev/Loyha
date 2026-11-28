@@ -508,21 +508,21 @@ export function defaultDB() {
     { id: "n-chiqish-chap", name: "Chiqish (chap)", kind: "entrance", x: 90, y: 230 },
     { id: "n-chiqish-ong", name: "Chiqish (o'ng)", kind: "entrance", x: 910, y: 230 },
 
-    { id: "n-fizika", name: "Ombor xona", kind: "room", x: 200, y: 110 },
-    { id: "n-101", name: "Sinf xonasi", kind: "room", x: 300, y: 110 },
-    { id: "n-102", name: "Ustozlar xonasi", kind: "room", x: 400, y: 110 },
-    { id: "n-103", name: "Sinf xonasi", kind: "room", x: 600, y: 110 },
-    { id: "n-104", name: "Sinf xonasi", kind: "room", x: 700, y: 110 },
-    { id: "n-105", name: "Kutubxona", kind: "room", x: 800, y: 110 },
+    { id: "n-fizika", name: "Fizika xonasi", kind: "room", x: 200, y: 110 },
+    { id: "n-101", name: "101-xona", kind: "room", x: 300, y: 110 },
+    { id: "n-102", name: "102-xona", kind: "room", x: 400, y: 110 },
+    { id: "n-103", name: "103-xona", kind: "room", x: 600, y: 110 },
+    { id: "n-104", name: "104-xona", kind: "room", x: 700, y: 110 },
+    { id: "n-105", name: "105-xona", kind: "room", x: 800, y: 110 },
 
-    { id: "n-kimyo", name: "Oshxona", kind: "room", x: 200, y: 350 },
-    { id: "n-201", name: "Sinf xonasi", kind: "room", x: 300, y: 350 },
-    { id: "n-202", name: "Direktor xonasi", kind: "room", x: 400, y: 350 },
-    { id: "n-sinf-ong", name: "Sinf xonasi", kind: "room", x: 600, y: 350 },
-    { id: "n-203", name: "Sinf xonasi", kind: "room", x: 700, y: 350 },
-    { id: "n-kutubxona", name: "Sinf xonasi", kind: "room", x: 800, y: 350 },
+    { id: "n-kimyo", name: "Kimyo xonasi", kind: "room", x: 200, y: 350 },
+    { id: "n-201", name: "201-xona", kind: "room", x: 300, y: 350 },
+    { id: "n-202", name: "202-xona", kind: "room", x: 400, y: 350 },
+    { id: "n-sinf-ong", name: "203-xona", kind: "room", x: 600, y: 350 },
+    { id: "n-203", name: "Kompyuter xonasi", kind: "room", x: 700, y: 350 },
+    { id: "n-kutubxona", name: "Kutubxona", kind: "room", x: 800, y: 350 },
 
-    { id: "n-sport", name: "Sport zal", kind: "room", x: 265, y: 480 },
+    { id: "n-sport", name: "Sport zali", kind: "room", x: 265, y: 480 },
 
     { id: "kL", name: "", kind: "corridor", x: 200, y: 230 },
     { id: "k1", name: "", kind: "corridor", x: 300, y: 230 },
@@ -609,7 +609,7 @@ export function defaultDB() {
       stats: null,
     },
     journal: demoJournal(),
-    meta: { journalSeeded: true, teacherCode: "maktab2026" },
+    meta: { journalSeeded: true, teacherCode: "maktab34" },
     tests,
     attempts: [
       {

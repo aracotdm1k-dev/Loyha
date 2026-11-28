@@ -31,8 +31,8 @@ function Bars({ rows }) {
     <div className="bars">
       {rows.map((r) => (
         <div className="bar-row" key={r.label}>
-          <span>
-            {r.label}
+          <span className="bar-label">
+            <span>{r.label}</span>
             {r.weak && <span className="weak-tag">zaif</span>}
           </span>
           <div className="bar-track">
@@ -465,7 +465,6 @@ export default function TestsPage({ profile = null, isTeacher = false }) {
     <>
       <div className="pane-head">
         <h2>TestLab</h2>
-        <p>Test yarating, savollarni ommaviy kiriting — natija, baho va zaif mavzular avtomatik chiqadi.</p>
       </div>
 
       <div className="seg">
@@ -580,9 +579,19 @@ export default function TestsPage({ profile = null, isTeacher = false }) {
 
           <h3 className="print-title">Test natijalari va tahlil</h3>
 
-          <div className="stat-value">{overall}%</div>
-          <div className="stat-label">
-            O'zlashtirish · {filteredAttempts.length} urinish · {studentRows.length} o'quvchi
+          <div className="result-summary">
+            <div className="result-stat">
+              <span>O'zlashtirish</span>
+              <b className={overall < 60 ? "is-bad" : "is-ok"}>{overall}%</b>
+            </div>
+            <div className="result-stat">
+              <span>Urinishlar</span>
+              <b>{filteredAttempts.length}</b>
+            </div>
+            <div className="result-stat">
+              <span>O'quvchilar</span>
+              <b>{studentRows.length}</b>
+            </div>
           </div>
 
           <h3 className="section-title">Mavzular bo'yicha tahlil</h3>
@@ -591,7 +600,7 @@ export default function TestsPage({ profile = null, isTeacher = false }) {
           ) : (
             <p className="empty">Bu filtr bo'yicha mavzu ma'lumoti yo'q.</p>
           )}
-          <p className="hint" style={{ marginTop: 14 }}>
+          <p className={topicStats.some((t) => t.pct < 60) ? "advice is-warn" : "advice"}>
             {topicStats.some((t) => t.pct < 60)
               ? "Zaif mavzular: " +
                 topicStats

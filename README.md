@@ -125,16 +125,13 @@ Sayt endi ochiq emas: ilova ochilganda **kirish ekrani** chiqadi va faqat maktab
   `src/lib/auth.js` dagi `studentCode()` funksiyasi har bir o'quvchi uchun doimiy kod hisoblab
   beradi va u faqat ma'lumot sifatida (Profil, «🔑 Kodlar») ko'rsatiladi; kodni qayta
   tekshirish uchun `LoginForm.jsx` dagi `studentCode` solishtiruvini qaytarish kifoya.
-- **O'qituvchi**: parol — `maktab2026` (seed'dagi `meta.teacherCode`).
+- **O'qituvchi**: parol — `maktab34` (seed'dagi `meta.teacherCode`).
   O'qituvchi rejimida yuqori paneldagi **🔑 Kodlar** tugmasi barcha o'quvchilar kodlarini
   ko'rsatadi (ism yoki sinf bo'yicha qidirish bilan).
 - Sessiya `localStorage` dagi `smartmaktab.session` kalitida saqlanadi; **Chiqish** tugmasi uni o'chiradi.
 - **👤 Profil** bo'limida hisob kartasi (ism, sinf, rol, o'quvchi kirish kodi, kirgan vaqt) va
   **«Boshqa hisob bilan kirish»** formasi bor — hisobni saytdan chiqmasdan almashtirish mumkin.
   Yuqori paneldagi ism/avatar belgisi ham shu bo'limni ochadi.
-- O'qituvchi profilida qo'shimcha **«Mening dars jadvalim»** bloki: o'qituvchini tanlab,
-  uning haftalik jadvali (6 kun × 6 soat) **dars vaqtlari** (08:30–09:15 …), fan, sinf va xona
-  bilan ko'rsatiladi.
 - Panellar ajratilgan: o'quvchida **Jurnal** yo'q, o'qituvchida esa **Testlar** bo'limi,
   «TestLab» kartasi va «Testni yechish» tugmasi ko'rinmaydi (testlar faqat o'quvchilar uchun).
   **Baholar**da o'quvchi uchun sinf va ism o'ziga qulflangan.

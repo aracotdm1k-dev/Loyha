@@ -5,7 +5,7 @@
    ============================================================ */
 
 export const SESSION_KEY = "smartmaktab.session";
-export const DEFAULT_TEACHER_CODE = "maktab2026";
+export const DEFAULT_TEACHER_CODE = "maktab34";
 
 const CODE_SALT = "smartmaktab-2026";
 

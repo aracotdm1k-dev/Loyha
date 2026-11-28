@@ -23,6 +23,10 @@ const NAV_VERSION = 24;
    oshiriladi — saqlangan katalogga yetishmayotgan nomlar qo'shiladi. */
 const LIB_VERSION = 2;
 
+/* O'qituvchi paroli versiyasi: parol o'zgarganda oshiriladi — eski
+   saqlangan parol o'rniga yangi standart parol qo'yiladi. */
+const TEACHER_CODE_VERSION = 1;
+
 const AppContext = createContext(null);
 
 /* Eski saqlangan ma'lumotni yangi seed bilan uyg'unlashtirish:
@@ -153,7 +157,11 @@ function normalize(saved) {
       seedVersion: SEED_VERSION,
       navVersion: NAV_VERSION,
       libraryVersion: LIB_VERSION,
-      teacherCode: meta.teacherCode || DEFAULT_TEACHER_CODE,
+      teacherCode:
+        meta.codeVersion === TEACHER_CODE_VERSION
+          ? meta.teacherCode || DEFAULT_TEACHER_CODE
+          : DEFAULT_TEACHER_CODE,
+      codeVersion: TEACHER_CODE_VERSION,
     },
     library: normalizeLibrary(next.library),
   };

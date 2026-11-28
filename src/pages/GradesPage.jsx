@@ -66,6 +66,7 @@ export default function GradesPage({ profile = null }) {
           date: entry.date,
           subjectId: entry.subjectId,
           subject: subjectById.get(entry.subjectId)?.name || "?",
+          hour: entry.hour + 1,
           grade: Number(mark.grade),
           late: mark.attendance === "late",
         })),
@@ -146,24 +147,12 @@ export default function GradesPage({ profile = null }) {
     <>
       <div className="pane-head">
         <h2>Baholar va sinf reytingi</h2>
-        <p>
-          O'quvchining oxirgi 1 haftadagi baholari va sinfdagi o'rni — jurnal yozuvlari asosida
-          avtomatik hisoblanadi.
-        </p>
       </div>
 
       <div className="panel">
-        <div className="toolbar no-print">
-          {profile ? (
-            <>
-              <span className="chip chip-strong">
-                {classes.find((c) => c.id === activeClassId)?.name || "Sinf"}
-              </span>
-              <span className="chip chip-strong">{student?.name || "O'quvchi"}</span>
-            </>
-          ) : (
-            <>
-              <label className="field">
+        {!profile && (
+          <div className="toolbar no-print">
+            <label className="field">
                 <span>Sinf</span>
                 <select value={activeClassId} onChange={(e) => setClassId(e.target.value)}>
                   {classes.map((c) => (
@@ -183,11 +172,9 @@ export default function GradesPage({ profile = null }) {
                     </option>
                   ))}
                 </select>
-              </label>
-            </>
-          )}
-
-        </div>
+            </label>
+          </div>
+        )}
 
         <h3 className="print-title">
           {student?.name || "O'quvchi"} — baholar va sinf reytingi
@@ -195,15 +182,20 @@ export default function GradesPage({ profile = null }) {
 
         <div className="grades-head">
           <div>
-            <h3>{student?.name || "O'quvchi"}</h3>
+            <div className="grades-title">
+              <h3>{student?.name || "O'quvchi"}</h3>
+              <span className="chip chip-strong">
+                {classes.find((c) => c.id === activeClassId)?.name || "Sinf"}
+              </span>
+            </div>
             <p className="hint">Bahoni bosing — shu fan bo'yicha sinf reytingi ochiladi.</p>
           </div>
           <div className="journal-summary">
             <span>
-              o'rtacha <b>{studentWeek.avg}</b>
+              o'rtacha baho <b>{studentWeek.avg}</b>
             </span>
             <span>
-              <b>{studentWeek.grades}</b> baho
+              baholar <b>{studentWeek.grades}</b>
             </span>
             <span className={studentWeek.attendance !== null && studentWeek.attendance < 80 ? "is-bad" : "is-ok"}>
               davomat <b>{studentWeek.attendance === null ? "—" : studentWeek.attendance + "%"}</b>
@@ -219,7 +211,9 @@ export default function GradesPage({ profile = null }) {
         ) : (
           gradedDates.map((date) => (
             <div className="grade-day" key={date}>
-              <span className="date-label">{dayLabel(date)}</span>
+              <span className="date-label">
+                {dayLabel(date)} · {gradeItems.filter((g) => g.date === date).length} baho
+              </span>
               <div className="grade-grid">
                 {gradeItems
                   .filter((g) => g.date === date)
@@ -233,8 +227,7 @@ export default function GradesPage({ profile = null }) {
                       <b>{g.grade}</b>
                       <span>{g.subject}</span>
                       <em>
-                        {fmtDate(g.date)}
-                        {g.late ? " · kechikdi" : ""}
+                        {g.hour}-dars{g.late ? " · kechikdi" : ""}
                       </em>
                     </button>
                   ))}
@@ -291,9 +284,9 @@ export default function GradesPage({ profile = null }) {
                   {rating.map((r, i) => (
                     <tr key={r.id} className={r.id === activeStudentId ? "is-me" : ""}>
                       <td>
-                        <span className={"rank" + (r.count && i < 3 ? " rank-top" : "")}>
-                          {r.count ? i + 1 : "—"}
-                        </span>
+                        {r.count > 0 && (
+                          <span className={"rank" + (i < 3 ? " rank-top" : "")}>{i + 1}</span>
+                        )}
                       </td>
                       <td>
                         <b>{r.name}</b>

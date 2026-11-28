@@ -127,7 +127,9 @@ export default function App() {
           <Dashboard
             onGo={go}
             isTeacher={isTeacher}
-            profile={isTeacher ? null : { classId: session.classId }}
+            profile={
+              isTeacher ? null : { classId: session.classId, className: session.className }
+            }
           />
         )}
         {activeTab === "schedule" && (
