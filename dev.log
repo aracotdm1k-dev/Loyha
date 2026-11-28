@@ -1,0 +1,19 @@
+
+> smartmaktab@1.0.0 dev
+> vite
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m618[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m11:20:45 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/TestsPage.jsx[22m
+[2m11:21:48 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/store/AppProvider.jsx[22m
+[2m11:21:48 PM[22m [36m[1m[vite][22m[39m [33mhmr invalidate [39m[2m/src/store/AppProvider.jsx[22m Could not Fast Refresh ("useApp" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2m11:21:48 PM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/store/AppProvider.jsx[22m
+[2m11:22:53 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/store/AppProvider.jsx[22m
+[2m11:22:53 PM[22m [36m[1m[vite][22m[39m [33mhmr invalidate [39m[2m/src/store/AppProvider.jsx[22m Could not Fast Refresh ("useApp" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2m11:22:53 PM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/store/AppProvider.jsx[22m
+[2m11:24:01 PM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mdist-standalone/index.html[22m
+[2m11:24:01 PM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mdist-standalone/SmartMaktab.html[22m
+[2m11:24:01 PM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mdist-standalone/index.html[22m
+[2m11:24:01 PM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mdist-standalone/SmartMaktab.html[22m
